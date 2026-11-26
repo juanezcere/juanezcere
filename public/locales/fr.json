@@ -53,7 +53,8 @@
     "repository": "Dépôt",
     "demo": "Voir en ligne",
     "openProject": "Ouvrir le détail de {{title}}",
-    "close": "Fermer"
+    "close": "Fermer",
+    "private": "Privé"
   },
   "settings": {
     "heading": "Paramètres système",

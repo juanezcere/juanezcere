@@ -15,6 +15,7 @@ import { DataLoadError } from './errors/data_load_error';
 import { createI18n, detectPreferredLanguage, loadTranslations } from './infrastructure/i18n';
 import {
   JsonProjectRepository,
+  JsonTaxonomyRepository,
   JsonUserProfileRepository,
 } from './infrastructure/repositories';
 import { LocalStorageAppSettingsStorage, LocalStorageService } from './infrastructure/storage';
@@ -23,8 +24,7 @@ import './presentation/styles/tokens.css';
 import './presentation/styles/global.css';
 
 const settingsStorage = new LocalStorageAppSettingsStorage(new LocalStorageService());
-const userProfileRepository = new JsonUserProfileRepository();
-const projectRepository = new JsonProjectRepository();
+const taxonomyRepository = new JsonTaxonomyRepository();
 
 const rootElement = document.getElementById('root');
 
@@ -37,6 +37,10 @@ async function bootstrap(root: HTMLElement): Promise<void> {
     ...DEFAULT_APP_SETTINGS,
     language: detectPreferredLanguage(),
   };
+
+  const taxonomy = await taxonomyRepository.getTaxonomy();
+  const userProfileRepository = new JsonUserProfileRepository(taxonomy);
+  const projectRepository = new JsonProjectRepository(taxonomy);
 
   const [translations, profile, projects] = await Promise.all([
     loadTranslations(),
@@ -59,8 +63,8 @@ async function bootstrap(root: HTMLElement): Promise<void> {
           onLanguageChange={handleLanguageChange}
         >
           <ThemeProvider>
-            <ProfileProvider profile={profile}>
-              <ProjectsProvider projects={projects}>
+            <ProfileProvider profile={profile} taxonomy={taxonomy}>
+              <ProjectsProvider projects={projects} taxonomy={taxonomy}>
                 <ProjectModalProvider>
                   <NavigationProvider>
                     <AppShell />

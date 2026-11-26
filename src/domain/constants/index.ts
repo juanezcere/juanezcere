@@ -7,3 +7,4 @@ export {
   isThemeMode,
   THEMES,
 } from './themes';
+export { TAXONOMY_ICON_NAMES, type TaxonomyIconName } from './taxonomy_icons';

@@ -1,42 +1,49 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useProjectModal, useProjects } from '../../application/state';
+import type { LocalizedTechnology } from '../../domain/entities';
+import { CategoryBadge } from '../components/common/CategoryBadge';
+import { PrivateBadge } from '../components/common/PrivateBadge';
 import { TechnologyTag } from '../components/common/TechnologyTag';
 
 export function ProjectsView() {
   const { t } = useTranslation();
   const { projects } = useProjects();
   const { openProject } = useProjectModal();
-  const [selectedTechnologies, setSelectedTechnologies] = useState<readonly string[]>([]);
+  const [selectedTechnologyIds, setSelectedTechnologyIds] = useState<readonly string[]>([]);
 
-  const allTechnologies = useMemo(
-    () =>
-      Array.from(new Set(projects.flatMap((project) => project.technologies))).sort((a, b) =>
-        a.localeCompare(b),
-      ),
-    [projects],
-  );
+  const allTechnologies = useMemo(() => {
+    const byId = new Map<string, LocalizedTechnology>();
+
+    for (const project of projects) {
+      for (const technology of project.technologies) {
+        byId.set(technology.id, technology);
+      }
+    }
+
+    return Array.from(byId.values()).sort((a, b) => a.label.localeCompare(b.label));
+  }, [projects]);
 
   const filteredProjects = useMemo(() => {
-    if (selectedTechnologies.length === 0) {
+    if (selectedTechnologyIds.length === 0) {
       return projects;
     }
 
     return projects.filter((project) =>
-      project.technologies.some((technology) => selectedTechnologies.includes(technology)),
+      project.technologies.some((technology) => selectedTechnologyIds.includes(technology.id)),
     );
-  }, [projects, selectedTechnologies]);
+  }, [projects, selectedTechnologyIds]);
 
-  const toggleTechnology = useCallback((technology: string) => {
-    setSelectedTechnologies((current) =>
-      current.includes(technology)
-        ? current.filter((item) => item !== technology)
-        : [...current, technology],
+  const toggleTechnology = useCallback((technologyId: string) => {
+    setSelectedTechnologyIds((current) =>
+      current.includes(technologyId)
+        ? current.filter((id) => id !== technologyId)
+        : [...current, technologyId],
     );
   }, []);
 
   const clearFilters = useCallback(() => {
-    setSelectedTechnologies([]);
+    setSelectedTechnologyIds([]);
   }, []);
 
   return (
@@ -58,25 +65,23 @@ export function ProjectsView() {
           {t('projects.filterByTechnology')}
         </span>
         {allTechnologies.map((technology) => {
-          const isSelected = selectedTechnologies.includes(technology);
+          const isSelected = selectedTechnologyIds.includes(technology.id);
 
           return (
             <button
-              key={technology}
+              key={technology.id}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => toggleTechnology(technology)}
-              className={`rounded-full border px-3 py-1.5 text-[0.82rem] font-semibold transition ${
-                isSelected
-                  ? 'border-accent bg-accent-soft text-accent'
-                  : 'border-glass-border bg-glass-hover hover:border-accent'
+              onClick={() => toggleTechnology(technology.id)}
+              className={`rounded-full transition ${
+                isSelected ? 'ring-2 ring-accent' : 'hover:brightness-125'
               }`}
             >
-              {technology}
+              <TechnologyTag technology={technology} compact />
             </button>
           );
         })}
-        {selectedTechnologies.length > 0 ? (
+        {selectedTechnologyIds.length > 0 ? (
           <button
             type="button"
             onClick={clearFilters}
@@ -90,10 +95,10 @@ export function ProjectsView() {
       {filteredProjects.length === 0 ? (
         <div className="glass-panel rounded-[24px] px-6 py-10 text-center">
           <h2 className="text-xl font-bold">
-            {selectedTechnologies.length === 0 ? t('projects.empty') : t('projects.noMatches')}
+            {selectedTechnologyIds.length === 0 ? t('projects.empty') : t('projects.noMatches')}
           </h2>
           <p className="mt-2 text-sm text-text-secondary">
-            {selectedTechnologies.length === 0
+            {selectedTechnologyIds.length === 0
               ? t('projects.emptyDescription')
               : t('projects.noMatchesDescription')}
           </p>
@@ -115,23 +120,30 @@ export function ProjectsView() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-[var(--glass-bg-strong)] px-2.5 py-1 text-[0.72rem] font-bold tracking-[0.8px] text-accent uppercase backdrop-blur-[10px]">
-                  {project.category}
-                </span>
+                <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 backdrop-blur-[10px]">
+                  {project.categories.map((category) => (
+                    <CategoryBadge key={category.id} category={category} compact />
+                  ))}
+                </div>
               </div>
               <div className="flex flex-1 flex-col gap-2 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="text-lg leading-snug font-bold">{project.title}</h2>
-                  {project.year ? (
-                    <span className="text-xs font-semibold text-text-secondary">{project.year}</span>
-                  ) : null}
+                  <div className="flex shrink-0 items-center gap-2">
+                    {project.private ? <PrivateBadge compact /> : null}
+                    {project.year ? (
+                      <span className="text-xs font-semibold text-text-secondary">
+                        {project.year}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
                 <p className="line-clamp-3 text-sm leading-relaxed text-text-secondary">
-                  {project.description}
+                  {project.shortDescription}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
                   {project.technologies.map((technology) => (
-                    <TechnologyTag key={technology} label={technology} compact />
+                    <TechnologyTag key={technology.id} technology={technology} compact />
                   ))}
                 </div>
               </div>

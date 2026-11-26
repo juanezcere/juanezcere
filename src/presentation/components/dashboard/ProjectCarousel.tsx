@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LocalizedProject } from '../../../domain/entities';
+import { PrivateBadge } from '../common/PrivateBadge';
 
 interface ProjectCarouselProps {
   readonly projects: readonly LocalizedProject[];
@@ -58,6 +59,13 @@ export function ProjectCarousel({ projects, activeIndex, onSelect, onOpen }: Pro
               loading={isActive ? 'eager' : 'lazy'}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 hover:scale-105"
             />
+            {project.private ? (
+              <PrivateBadge
+                compact
+                showLabel={false}
+                className="pointer-events-none absolute top-2 right-2 z-20"
+              />
+            ) : null}
             <span
               className="relative z-10 px-3 py-2.5 text-text-on-media backdrop-blur-[10px]"
               style={{
@@ -66,7 +74,7 @@ export function ProjectCarousel({ projects, activeIndex, onSelect, onOpen }: Pro
               }}
             >
               <span className="block text-[0.65rem] font-extrabold tracking-[0.6px] uppercase opacity-85">
-                {project.category}
+                {project.categories[0]?.label ?? ''}
               </span>
               <span
                 className={`mt-0.5 block font-bold ${

@@ -1,4 +1,4 @@
-import type { Project } from '../../domain/entities/project';
+import type { Project, Taxonomy } from '../../domain/entities';
 import type { IProjectRepository } from '../../domain/repositories/project_repository';
 import { DataLoadError } from '../../errors/data_load_error';
 import { fetchJson } from '../http/fetch_json';
@@ -8,12 +8,15 @@ import { parseProjects } from './json_validators';
 export class JsonProjectRepository implements IProjectRepository {
   private cache: Promise<readonly Project[]> | null = null;
 
-  constructor(private readonly url = publicAssetUrl('projects.json')) {}
+  constructor(
+    private readonly taxonomy: Taxonomy,
+    private readonly url = publicAssetUrl('projects.json'),
+  ) {}
 
   private load(): Promise<readonly Project[]> {
     if (!this.cache) {
       this.cache = fetchJson(this.url)
-        .then((payload) => parseProjects(payload))
+        .then((payload) => parseProjects(payload, this.taxonomy))
         .catch((error: unknown) => {
           this.cache = null;
           throw error instanceof DataLoadError

@@ -1,35 +1,36 @@
 [
   {
-    "id": "nebula-cloud-os",
+    "id": "pet",
     "featured": true,
     "year": 2025,
-    "technologies": ["React 19", "TypeScript", "Vite", "WebSockets"],
+    "categoryIds": ["web-os"],
+    "technologyIds": ["react", "typescript", "vite", "websockets"],
     "imageUrl": "/images/projects/nebula-cloud-os.jpg",
     "translations": {
       "es": {
         "title": "Nebula Cloud OS",
-        "category": "SISTEMA OPERATIVO WEB",
-        "description": "Sistema operativo web con gestión de ventanas translúcidas, sistema de archivos virtual y sincronización en tiempo real."
+        "shortDescription": "Sistema operativo web con gestión de ventanas translúcidas, sistema de archivos virtual y sincronización en tiempo real.",
+        "longDescription": "Sistema operativo web con gestión de ventanas translúcidas, sistema de archivos virtual y sincronización en tiempo real."
       },
       "en": {
         "title": "Nebula Cloud OS",
-        "category": "WEB OPERATING SYSTEM",
-        "description": "Web operating system with translucent window management, a virtual file system, and real-time synchronization."
+        "shortDescription": "Web operating system with translucent window management, a virtual file system, and real-time synchronization.",
+        "longDescription": "Web operating system with translucent window management, a virtual file system, and real-time synchronization."
       },
       "pt": {
         "title": "Nebula Cloud OS",
-        "category": "SISTEMA OPERACIONAL WEB",
-        "description": "Sistema operacional web com gerenciamento de janelas translúcidas, sistema de arquivos virtual e sincronização em tempo real."
+        "shortDescription": "Sistema operacional web com gerenciamento de janelas translúcidas, sistema de arquivos virtual e sincronização em tempo real.",
+        "longDescription": "Sistema operacional web com gerenciamento de janelas translúcidas, sistema de arquivos virtual e sincronização em tempo real."
       },
       "fr": {
         "title": "Nebula Cloud OS",
-        "category": "SYSTÈME D'EXPLOITATION WEB",
-        "description": "Système d'exploitation web avec gestion de fenêtres translucides, système de fichiers virtuel et synchronisation en temps réel."
+        "shortDescription": "Système d'exploitation web avec gestion de fenêtres translucides, système de fichiers virtuel et synchronisation en temps réel.",
+        "longDescription": "Système d'exploitation web avec gestion de fenêtres translucides, système de fichiers virtuel et synchronisation en temps réel."
       },
       "de": {
         "title": "Nebula Cloud OS",
-        "category": "WEB-BETRIEBSSYSTEM",
-        "description": "Web-Betriebssystem mit transluzenter Fensterverwaltung, virtuellem Dateisystem und Echtzeitsynchronisierung."
+        "shortDescription": "Web-Betriebssystem mit transluzenter Fensterverwaltung, virtuellem Dateisystem und Echtzeitsynchronisierung.",
+        "longDescription": "Web-Betriebssystem mit transluzenter Fensterverwaltung, virtuellem Dateisystem und Echtzeitsynchronisierung."
       }
     }
   },
@@ -37,33 +38,34 @@
     "id": "aether-analytics",
     "featured": true,
     "year": 2024,
-    "technologies": ["TypeScript", "Canvas API", "Tailwind", "Clean Arch"],
+    "categoryIds": ["analytics"],
+    "technologyIds": ["typescript", "canvas-api", "tailwind", "clean-arch"],
     "imageUrl": "/images/projects/aether-analytics.jpg",
     "translations": {
       "es": {
         "title": "Aether Analytics",
-        "category": "DASHBOARD FINTECH",
-        "description": "Plataforma de visualización financiera de baja latencia con motores gráficos WebGL y arquitectura limpia por capas."
+        "shortDescription": "Plataforma de visualización financiera de baja latencia con motores gráficos WebGL y arquitectura limpia por capas.",
+        "longDescription": "Plataforma de visualización financiera de baja latencia con motores gráficos WebGL y arquitectura limpia por capas."
       },
       "en": {
         "title": "Aether Analytics",
-        "category": "FINTECH DASHBOARD",
-        "description": "Low-latency financial visualization platform with WebGL graphics engines and clean layered architecture."
+        "shortDescription": "Low-latency financial visualization platform with WebGL graphics engines and clean layered architecture.",
+        "longDescription": "Low-latency financial visualization platform with WebGL graphics engines and clean layered architecture."
       },
       "pt": {
         "title": "Aether Analytics",
-        "category": "DASHBOARD FINTECH",
-        "description": "Plataforma de visualização financeira de baixa latência com mecanismos gráficos WebGL e arquitetura limpa em camadas."
+        "shortDescription": "Plataforma de visualização financeira de baixa latência com mecanismos gráficos WebGL e arquitetura limpa em camadas.",
+        "longDescription": "Plataforma de visualização financeira de baixa latência com mecanismos gráficos WebGL e arquitetura limpa em camadas."
       },
       "fr": {
         "title": "Aether Analytics",
-        "category": "TABLEAU DE BORD FINTECH",
-        "description": "Plateforme de visualisation financière à faible latence avec moteurs graphiques WebGL et architecture propre en couches."
+        "shortDescription": "Plateforme de visualisation financière à faible latence avec moteurs graphiques WebGL et architecture propre en couches.",
+        "longDescription": "Plateforme de visualisation financière à faible latence avec moteurs graphiques WebGL et architecture propre en couches."
       },
       "de": {
         "title": "Aether Analytics",
-        "category": "FINTECH-DASHBOARD",
-        "description": "Finanzvisualisierungsplattform mit geringer Latenz, WebGL-Grafik-Engines und sauberer Schichtenarchitektur."
+        "shortDescription": "Finanzvisualisierungsplattform mit geringer Latenz, WebGL-Grafik-Engines und sauberer Schichtenarchitektur.",
+        "longDescription": "Finanzvisualisierungsplattform mit geringer Latenz, WebGL-Grafik-Engines und sauberer Schichtenarchitektur."
       }
     }
   },
@@ -71,33 +73,34 @@
     "id": "vortex-audio-engine",
     "featured": true,
     "year": 2024,
-    "technologies": ["Web Audio API", "React", "TypeScript", "GLSL"],
+    "categoryIds": ["audio"],
+    "technologyIds": ["web-audio-api", "react", "typescript", "glsl"],
     "imageUrl": "/images/projects/vortex-audio-engine.jpg",
     "translations": {
       "es": {
         "title": "Vortex Audio Engine",
-        "category": "AUDIO WEB • DSP",
-        "description": "Sintetizador modular en el navegador con visualización de espectro en tiempo real y exportación de pistas."
+        "shortDescription": "Sintetizador modular en el navegador con visualización de espectro en tiempo real y exportación de pistas.",
+        "longDescription": "Sintetizador modular en el navegador con visualización de espectro en tiempo real y exportación de pistas."
       },
       "en": {
         "title": "Vortex Audio Engine",
-        "category": "WEB AUDIO • DSP",
-        "description": "Modular browser synthesizer with real-time spectrum visualization and track export."
+        "shortDescription": "Modular browser synthesizer with real-time spectrum visualization and track export.",
+        "longDescription": "Modular browser synthesizer with real-time spectrum visualization and track export."
       },
       "pt": {
         "title": "Vortex Audio Engine",
-        "category": "ÁUDIO WEB • DSP",
-        "description": "Sintetizador modular no navegador com visualização de espectro em tempo real e exportação de faixas."
+        "shortDescription": "Sintetizador modular no navegador com visualização de espectro em tempo real e exportação de faixas.",
+        "longDescription": "Sintetizador modular no navegador com visualização de espectro em tempo real e exportação de faixas."
       },
       "fr": {
         "title": "Vortex Audio Engine",
-        "category": "AUDIO WEB • DSP",
-        "description": "Synthétiseur modulaire dans le navigateur avec visualisation du spectre en temps réel et exportation de pistes."
+        "shortDescription": "Synthétiseur modulaire dans le navigateur avec visualisation du spectre en temps réel et exportation de pistes.",
+        "longDescription": "Synthétiseur modulaire dans le navigateur avec visualisation du spectre en temps réel et exportation de pistes."
       },
       "de": {
         "title": "Vortex Audio Engine",
-        "category": "WEB-AUDIO • DSP",
-        "description": "Modularer Browser-Synthesizer mit Echtzeit-Spektrumanzeige und Spurexport."
+        "shortDescription": "Modularer Browser-Synthesizer mit Echtzeit-Spektrumanzeige und Spurexport.",
+        "longDescription": "Modularer Browser-Synthesizer mit Echtzeit-Spektrumanzeige und Spurexport."
       }
     }
   },
@@ -105,33 +108,34 @@
     "id": "chrono-task-ai",
     "featured": false,
     "year": 2023,
-    "technologies": ["Vite", "React", "Zustand", "REST API"],
+    "categoryIds": ["productivity"],
+    "technologyIds": ["vite", "react", "zustand", "rest-api"],
     "imageUrl": "/images/projects/chrono-task-ai.jpg",
     "translations": {
       "es": {
         "title": "ChronoTask AI",
-        "category": "PRODUCTIVIDAD",
-        "description": "Gestor inteligente de sprints y flujos de trabajo con automatización de tareas y modo enfoque inmersivo."
+        "shortDescription": "Gestor inteligente de sprints y flujos de trabajo con automatización de tareas y modo enfoque inmersivo.",
+        "longDescription": "Gestor inteligente de sprints y flujos de trabajo con automatización de tareas y modo enfoque inmersivo."
       },
       "en": {
         "title": "ChronoTask AI",
-        "category": "PRODUCTIVITY",
-        "description": "Smart sprint and workflow manager with task automation and immersive focus mode."
+        "shortDescription": "Smart sprint and workflow manager with task automation and immersive focus mode.",
+        "longDescription": "Smart sprint and workflow manager with task automation and immersive focus mode."
       },
       "pt": {
         "title": "ChronoTask AI",
-        "category": "PRODUTIVIDADE",
-        "description": "Gerenciador inteligente de sprints e fluxos de trabalho com automação de tarefas e modo de foco imersivo."
+        "shortDescription": "Gerenciador inteligente de sprints e fluxos de trabalho com automação de tarefas e modo de foco imersivo.",
+        "longDescription": "Gerenciador inteligente de sprints e fluxos de trabalho com automação de tarefas e modo de foco imersivo."
       },
       "fr": {
         "title": "ChronoTask AI",
-        "category": "PRODUCTIVITÉ",
-        "description": "Gestionnaire intelligent de sprints et de flux de travail avec automatisation des tâches et mode concentration immersif."
+        "shortDescription": "Gestionnaire intelligent de sprints et de flux de travail avec automatisation des tâches et mode concentration immersif.",
+        "longDescription": "Gestionnaire intelligent de sprints et de flux de travail avec automatisation des tâches et mode concentration immersif."
       },
       "de": {
         "title": "ChronoTask AI",
-        "category": "PRODUKTIVITÄT",
-        "description": "Intelligenter Sprint- und Workflow-Manager mit Aufgabenautomatisierung und immersivem Fokusmodus."
+        "shortDescription": "Intelligenter Sprint- und Workflow-Manager mit Aufgabenautomatisierung und immersivem Fokusmodus.",
+        "longDescription": "Intelligenter Sprint- und Workflow-Manager mit Aufgabenautomatisierung und immersivem Fokusmodus."
       }
     }
   },
@@ -139,33 +143,256 @@
     "id": "solstice-design-system",
     "featured": false,
     "year": 2023,
-    "technologies": ["TypeScript", "CSS Variables", "Storybook", "ARIA"],
+    "categoryIds": ["ui-library"],
+    "technologyIds": ["typescript", "css-variables", "storybook", "aria"],
     "imageUrl": "/images/projects/solstice-design-system.jpg",
     "translations": {
       "es": {
         "title": "Solstice Design System",
-        "category": "BIBLIOTECA UI",
-        "description": "Librería de componentes accesibles con soporte nativo para Glassmorphism, tokens semánticos y temas dinámicos."
+        "shortDescription": "Librería de componentes accesibles con soporte nativo para Glassmorphism, tokens semánticos y temas dinámicos.",
+        "longDescription": "Librería de componentes accesibles con soporte nativo para Glassmorphism, tokens semánticos y temas dinámicos."
       },
       "en": {
         "title": "Solstice Design System",
-        "category": "UI LIBRARY",
-        "description": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
       },
       "pt": {
         "title": "Solstice Design System",
-        "category": "BIBLIOTECA UI",
-        "description": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
       },
       "fr": {
         "title": "Solstice Design System",
-        "category": "BIBLIOTHÈQUE UI",
-        "description": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
       },
       "de": {
         "title": "Solstice Design System",
-        "category": "UI-BIBLIOTHEK",
-        "description": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "npwt",
+    "featured": false,
+    "private": true,
+    "year": 2025,
+    "categoryIds": ["software", "hardware", "medical"],
+    "technologyIds": ["cpp", "platformio", "kicad"],
+    "imageUrl": "/images/projects/solstice-design-system.jpg",
+    "repositoryUrl": "https://github.com/Pimedica-S-A/NPWT",
+    "translations": {
+      "es": {
+        "title": "NPWT",
+        "shortDescription": "Equipo para el tratamiento de heridas por presión negativa.",
+        "longDescription": "Desarrollo de un equipo para el tratamiento de heridas por presión negativa desde la concepción de la idea hasta la fase de producción del equipo."
+      },
+      "en": {
+        "title": "NPWT",
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "NPWT",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "NPWT",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "NPWT",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "ekg",
+    "featured": false,
+    "private": true,
+    "year": 2020,
+    "categoryIds": ["software", "hardware", "medical"],
+    "technologyIds": ["python", "raspberry_pi", "s3", "email"],
+    "imageUrl": "/images/projects/solstice-design-system.jpg",
+    "repositoryUrl": "https://github.com/Pimedica-S-A/EKG",
+    "translations": {
+      "es": {
+        "title": "Tele-EKG",
+        "shortDescription": "Sistema de tele-electrocardiografía.",
+        "longDescription": "Con este proyecto se busca sustituir la impresión del reporte (electrocardiograma), por un equipo electrónico que obtenga, analice y procese la información entregada por el electrocardiógrafo."
+      },
+      "en": {
+        "title": "Tele-EKG",
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "Tele-EKG",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "Tele-EKG",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "Tele-EKG",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "node",
+    "featured": false,
+    "private": true,
+    "year": 2018,
+    "categoryIds": ["software", "hardware", "medical", "iot"],
+    "technologyIds": ["cpp", "esp32", "lora", "kicad"],
+    "imageUrl": "/images/projects/solstice-design-system.jpg",
+    "repositoryUrl": "https://github.com/Pimedica-S-A/Nodes",
+    "translations": {
+      "es": {
+        "title": "Nodos de telemetría",
+        "shortDescription": "Sistema de nodos de telemetría.",
+        "longDescription": "Sistema de adquisición de datos de sensores y transmisión de telemetría por redes inalambricas."
+      },
+      "en": {
+        "title": "Nodes",
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "Nodes",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "Nodes",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "Nodes",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "gateway",
+    "featured": false,
+    "private": true,
+    "year": 2018,
+    "categoryIds": ["software", "hardware", "medical", "iot"],
+    "technologyIds": ["python", "raspberry_pi", "lora", "kicad"],
+    "imageUrl": "/images/projects/solstice-design-system.jpg",
+    "repositoryUrl": "https://github.com/Pimedica-S-A/Gateway",
+    "translations": {
+      "es": {
+        "title": "Gateway de telemetría",
+        "shortDescription": "Sistema de recepción de datos de telemetría.",
+        "longDescription": "Desarrollo de un sistema de gateway para la recepción de datos de redes inalambricas LoRa y publicación de datos en plataforma IoT."
+      },
+      "en": {
+        "title": "Gateway",
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "Gateway",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "Gateway",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "Gateway",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "edoctor",
+    "featured": false,
+    "private": true,
+    "year": 2018,
+    "categoryIds": ["software", "hardware", "medical", "iot"],
+    "technologyIds": ["python", "esp32", "wifi", "kicad"],
+    "imageUrl": "/images/projects/solstice-design-system.jpg",
+    "repositoryUrl": "https://github.com/Pimedica-S-A/eDoctor",
+    "translations": {
+      "es": {
+        "title": "eDoctor",
+        "shortDescription": "Sistema de medición de variables fisiológicas.",
+        "longDescription": "eDoctor es un dispositivo para la medición de variables fisiológicas por medio de un acelerómetro."
+      },
+      "en": {
+        "title": "eDoctor",
+        "shortDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "eDoctor",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "eDoctor",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "eDoctor",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
+      }
+    }
+  },
+  {
+    "id": "testingivr",
+    "featured": false,
+    "private": false,
+    "year": 2026,
+    "categoryIds": ["software", "telecomunications", "ivr"],
+    "technologyIds": ["python", "docker", "kubernetes", "terraform", "mariadb", "aws", "kafka", "rest-api"],
+    "imageUrl": "/images/projects/nebula-cloud-os.jpg",
+    "repositoryUrl": "https://github.com/juanezcere/TestingIVR",
+    "translations": {
+      "es": {
+        "title": "QA Studio",
+        "shortDescription": "Sistema de recepción de datos de telemetría.",
+        "longDescription": "Desarrollo de un sistema de gateway para la recepción de datos de redes inalambricas LoRa y publicación de datos en plataforma IoT."
+      },
+      "en": {
+        "title": "QA Studio",
+        "shortDescription": "Automated tests for IVR system flows.",
+        "longDescription": "Accessible component library with native support for Glassmorphism, semantic tokens, and dynamic themes."
+      },
+      "pt": {
+        "title": "QA Studio",
+        "shortDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos.",
+        "longDescription": "Biblioteca de componentes acessíveis com suporte nativo a Glassmorphism, tokens semânticos e temas dinâmicos."
+      },
+      "fr": {
+        "title": "QA Studio",
+        "shortDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques.",
+        "longDescription": "Bibliothèque de composants accessibles avec prise en charge native du Glassmorphism, des tokens sémantiques et des thèmes dynamiques."
+      },
+      "de": {
+        "title": "QA Studio",
+        "shortDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes.",
+        "longDescription": "Barrierefreie Komponentenbibliothek mit nativer Unterstützung für Glassmorphism, semantische Tokens und dynamische Themes."
       }
     }
   }

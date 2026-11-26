@@ -26,18 +26,21 @@ implementar. Este archivo solo cubre lo que no es evidente desde el código.
 - `pnpm lint`, `pnpm type-check` y `pnpm build` pasan sin warnings; `pnpm test`
   falla por diseño (`exit 1`).
 - No instales dependencias sin preguntar antes.
-- Los 5 proyectos seed están en `public/projects.json`; reemplázalos por
-  proyectos reales cuando estén disponibles. Cada proyecto guarda
-  `translations` para `es/en/pt/fr/de`, su `imageUrl` apunta a
-  `public/images/projects/` y acepta `repositoryUrl`/`demoUrl` HTTP(S)
-  opcionales mostrados en el modal.
+- Los proyectos están en `public/projects.json`. Cada proyecto guarda
+  `categoryIds`/`technologyIds`, `imageUrl`, `private` opcional, `featured`
+  obligatorio y `translations` con `title`, `shortDescription` y
+  `longDescription` para `es/en/pt/fr/de`; `repositoryUrl`/`demoUrl` HTTP(S)
+  son opcionales y se muestran en el modal. La descripción corta se usa en
+  home/carrusel/catálogo y la larga en el modal. `private: true` muestra un
+  candado en carrusel, home, catálogo y modal.
 - La hoja de vida se sirve desde `public/cv.pdf`; el botón de `AboutView`
   apunta a `/cv.pdf` y el archivo real debe colocarse ahí sin tocar código.
-- El perfil (nombre, badge, avatares light/dark, `stack`, `email` y
+- El perfil (nombre, badge, avatares light/dark, `technologyIds`, `email` y
   `socialLinks`) vive en `public/profile.json`; editarlo no requiere tocar
   código. Los avatares están en `public/images/profile/` y `ProfileBanner`
-  elige el avatar según `mode`. El título y el bio están en `translations` por
-  idioma dentro del mismo JSON, con fallback a español.
+  elige el avatar según `mode`. El título, el bio y la descripción opcional
+  están en `translations` por idioma dentro del mismo JSON, con fallback a
+  español; `AboutView` muestra la descripción debajo del bio.
 - Los diccionarios i18n están en `public/locales/{es,en,pt,fr,de}.json` y se
   cargan con `fetch` antes de renderizar. Deben mantener las mismas claves que
   `es.json`.
@@ -73,18 +76,26 @@ root) y la dirección de dependencias:
   `react-refresh/only-export-components`.
 - La persistencia usa `LocalStorageService` (namespace `juanezcere`) y la clave
   `app-settings.v1`; los diccionarios viven en `public/locales/*.json` y se
-  cargan por `fetch` en `main.tsx` junto con `public/profile.json` y
-  `public/projects.json`.
+  cargan por `fetch` en `main.tsx` junto con `public/taxonomy.json`,
+  `public/profile.json` y `public/projects.json`.
 - El perfil sigue el mismo patrón: `IUserProfileRepository` en dominio,
   `JsonUserProfileRepository` en infraestructura y `ProfileProvider` en
-  aplicación. Nombre/badge/avatares salen del JSON; título y bio se localizan
-  con `application/use_cases/localize_profile.ts` según `settings.language`.
+  aplicación. Nombre/badge/avatares salen del JSON; título, bio y descripción
+  se localizan con `application/use_cases/localize_profile.ts` según
+  `settings.language`.
 - Los proyectos usan `IProjectRepository` / `JsonProjectRepository`; el dominio
   guarda `translations` por idioma y el caso de uso
   `application/use_cases/localize_project.ts` resuelve el idioma activo con
   fallback a español. `select_random_projects.ts` elige hasta 5 de forma
-  aleatoria una sola vez por sesión y `ProjectsProvider` expone solo esos
-  proyectos ya localizados.
+  aleatoria una sola vez por sesión para el carrusel; `ProjectsProvider` expone
+  todos los proyectos localizados en `projects` y ese subconjunto en
+  `carouselProjects`, usado por `HomeView`. `ProjectsView` y `ProjectModal`
+  consumen la lista completa.
+- `public/taxonomy.json` define categorías y tecnologías con `id`, `icon`,
+  `color` y `translations`; `ITaxonomyRepository` / `JsonTaxonomyRepository`
+  lo cargan antes que perfil y proyectos para validar IDs. `localize_taxonomy.ts`
+  resuelve etiquetas, iconos y colores; los perfiles referencian tecnologías
+  por `technologyIds` y los proyectos por `categoryIds` / `technologyIds`.
 - El proyecto activo se persiste como `activeProjectId` dentro de `AppSettings`
   y `HomeView` lo mantiene sincronizado con el carrusel.
 - `ProjectModalProvider` guarda solo el `selectedProjectId` en memoria;
@@ -107,8 +118,9 @@ root) y la dirección de dependencias:
   (`enabled`, `minDistance`, `maxDistance` y `speed`); `enabled: false` lo
   desactiva. `Waving` y `Stumble` tienen un cooldown independiente de 60
   segundos (`ANIMATION_COOLDOWN_MS`).
-- `TechnologyTag` centraliza las etiquetas de stack/tecnologías con ícono
-  lucide; `LANGUAGES` incluye la bandera mostrada en el menú y en `SettingsView`.
+- `TechnologyTag` y `CategoryBadge` centralizan las etiquetas de stack/categorías
+  con ícono lucide y color hex definidos en `taxonomy.json`; `LANGUAGES` incluye
+  la bandera mostrada en el menú y en `SettingsView`.
 
 Contratos de UI ya fijados en el prototipo (mantenerlos al migrar a React):
 

@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Build & Push to .github.io
+    name: Build & Push to github pages
     runs-on: ubuntu-latest
 
     steps:

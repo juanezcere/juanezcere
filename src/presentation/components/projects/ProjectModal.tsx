@@ -3,6 +3,8 @@ import { GitBranch, MonitorPlay, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useProjectModal, useProjects } from '../../../application/state';
+import { CategoryBadge } from '../common/CategoryBadge';
+import { PrivateBadge } from '../common/PrivateBadge';
 import { TechnologyTag } from '../common/TechnologyTag';
 
 export function ProjectModal() {
@@ -99,9 +101,12 @@ export function ProjectModal() {
             <div className="flex flex-col gap-3.5 p-6">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="inline-flex rounded-full bg-accent-soft px-2.5 py-1 text-[0.75rem] font-bold tracking-[0.9px] text-accent uppercase">
-                    {project.category}
-                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.categories.map((category) => (
+                      <CategoryBadge key={category.id} category={category} />
+                    ))}
+                    {project.private ? <PrivateBadge /> : null}
+                  </div>
                   <h2 id="project-modal-title" className="mt-2 text-2xl font-extrabold">
                     {project.title}
                   </h2>
@@ -123,12 +128,14 @@ export function ProjectModal() {
                 </span>
               ) : null}
 
-              <p className="text-sm leading-relaxed text-text-secondary">{project.description}</p>
+              <p className="text-sm leading-relaxed text-text-secondary">
+                {project.longDescription}
+              </p>
 
               {project.technologies.length > 0 ? (
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
-                    <TechnologyTag key={technology} label={technology} />
+                    <TechnologyTag key={technology.id} technology={technology} />
                   ))}
                 </div>
               ) : null}

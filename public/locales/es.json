@@ -53,7 +53,8 @@
     "repository": "Repositorio",
     "demo": "Ver en vivo",
     "openProject": "Abrir detalle de {{title}}",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "private": "Privado"
   },
   "settings": {
     "heading": "Configuración del sistema",

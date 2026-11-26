@@ -63,19 +63,22 @@ public/
 │   └── projects/            # Una imagen por id de proyecto
 ├── profile.json              # Perfil con translations es/en/pt/fr/de
 ├── projects.json            # Proyectos con translations es/en/pt/fr/de
+├── taxonomy.json            # Categorías y tecnologías con icon/color/translations
 └── locales/                 # Diccionarios de interfaz (es, en, pt, fr, de)
 ```
 
 Cada proyecto de `projects.json` conserva datos compartidos (`id`,
-`technologies`, `imageUrl`, `featured`, `year`, `repositoryUrl` y `demoUrl`
-opcionales) y agrupa
-`title`, `category` y `description` dentro de `translations`. En `profile.json`,
-el nombre, el badge, los avatares, `stack`, `email` y `socialLinks` son
-compartidos, mientras que `title` y `bio` se agrupan por idioma dentro de
-`translations`. El idioma activo se resuelve con fallback a español en ambos
-casos. Las rutas de `avatarUrls` e `imageUrl` apuntan a archivos dentro de
-`public/images/`, por lo que la interfaz no depende de imágenes remotas. El
-botón de hoja de vida descarga `/cv.pdf` desde `public/`.
+`categoryIds`, `technologyIds`, `imageUrl`, `featured`, `private`, `year`,
+`repositoryUrl` y `demoUrl` opcionales) y agrupa
+`title`, `shortDescription` y `longDescription` dentro de `translations`. En
+`profile.json`, el nombre, el badge, los avatares, `technologyIds`, `email` y
+`socialLinks` son compartidos, mientras que `title`, `bio` y `description`
+opcional se agrupan por idioma dentro de `translations`. `taxonomy.json`
+define las categorías y tecnologías referenciadas por esos IDs con `icon`,
+`color` hex y `translations`. El idioma activo se resuelve con fallback a
+español en todos los casos. Las rutas de `avatarUrls` e `imageUrl` apuntan a
+archivos dentro de `public/images/`, por lo que la interfaz no depende de
+imágenes remotas. El botón de hoja de vida descarga `/cv.pdf` desde `public/`.
 
 ### Puesta en Marcha
 
@@ -135,9 +138,10 @@ Fase 5: Vistas Secundarias, Pulido y Optimización
 - Implementar las vistas de detalle de información personal, catálogo completo de proyectos con filtros por tecnología y panel de configuración avanzado.
 - Auditar rendimiento (lazy loading de imágenes de fondo en alta resolución) y accesibilidad (aria-labels en todos los botones de íconos).
 
-Estado: Fase 5 implementada. `AboutView` consume perfil/stack/contacto desde
-`public/profile.json`; `ProjectsView` aplica filtros multiselección por
-tecnología (OR); `SettingsView` refleja tema, modo e idioma y restablece
-preferencias; `ProjectModal` se abre desde la tarjeta activa (clic o `Enter`),
-desde "Destacado" y desde el catálogo, con cierre por `Escape`, backdrop y
-botón, además de foco atrapado y restaurado.
+Estado: Fase 5 implementada. `AboutView` consume perfil/stack/contacto y la
+descripción localizada desde `public/profile.json`; `ProjectsView` aplica
+filtros multiselección por tecnología (OR) sobre la taxonomía; `SettingsView`
+refleja tema, modo e idioma y restablece preferencias; `ProjectModal` se abre
+desde la tarjeta activa (clic o `Enter`), desde "Destacado" y desde el
+catálogo, con cierre por `Escape`, backdrop y botón, además de foco atrapado y
+restaurado.

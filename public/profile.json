@@ -5,18 +5,32 @@
     "light": "/images/profile/light.jpg",
     "dark": "/images/profile/dark.jpg"
   },
-  "stack": [
-    "React",
-    "TypeScript",
-    "Vite",
-    "Python",
-    "C",
-    "C++",
-    "JavaScript",
-    "Vue.js",
-    "REST API",
-    "SOAP",
-    "Embedded Systems"
+  "technologyIds": [
+    "git",
+    "python",
+    "aws",
+    "c",
+    "cpp",
+    "react",
+    "javascript",
+    "typescript",
+    "java",
+    "ai",
+    "csharp",
+    "sql",
+    "nosql",
+    "vite",
+    "vue",
+    "docker",
+    "kubernetes",
+    "terraform",
+    "kafka",
+    "sonarqube",
+    "platformio",
+    "kicad",
+    "rest-api",
+    "soap",
+    "embedded-systems"
   ],
   "email": "juanezcere@gmail.com",
   "socialLinks": [
@@ -31,11 +45,12 @@
   ],
   "translations": {
     "es": {
-      "title": "Ingeniero Electrónico & Desarrollador de Software",
-      "bio": "Ingeniero electrónico con amplia experiencia en desarrollo y diseño de hardware y software, con enfoque en sistemas embebidos y algoritmos."
+      "title": "Especialista en Ingeniería de Software & Ingeniero Electrónico",
+      "bio": "Especialista en Ingeniería de Software e Ingeniero Electrónico con amplia experiencia en desarrollo y diseño de software y hardware, con enfoque en sistemas embebidos y algoritmos.",
+      "description": "⚡ Mi versatilidad se basa en el dominio de diversos lenguajes de programación como Python, C, C++ y Javascript, así como en la creación de scripts y el desarrollo de APIs. Además, poseo una sólida experiencia en el desarrollo frontend, utilizando HTML, CSS y JavaScript, y trabajando con frameworks como Vue.js y React. 💻 Mi pasión por la programación se refleja en mi capacidad para desarrollar soluciones integrales de software, incluyendo pequeños videojuegos, y mi habilidad para trabajar con tecnologías web, como API REST y SOAP. Apasionado por la innovación y la investigación, lo que me permite mantenerme actualizado en las últimas tendencias tecnológicas. Mi capacidad de aprendizaje y trabajo en equipo me permiten adaptarme fácilmente a nuevos entornos y colaborar eficientemente en proyectos complejos."
     },
     "en": {
-      "title": "Electronics Engineer & Software Developer",
+      "title": "Software Engineer Specialist & Electronics Engineer",
       "bio": "Electronics engineer with extensive experience in hardware and software development and design, focused on embedded systems and algorithms."
     },
     "pt": {

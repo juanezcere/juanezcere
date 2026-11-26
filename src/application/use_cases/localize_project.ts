@@ -1,18 +1,25 @@
+import type { LanguageCode, LocalizedProject, Project, Taxonomy } from '../../domain/entities';
 import { DEFAULT_LANGUAGE_CODE } from '../../domain/constants';
-import type { LanguageCode, LocalizedProject, Project } from '../../domain/entities';
+import { localizeCategories, localizeTechnologies } from './localize_taxonomy';
 
-export function localizeProject(project: Project, language: LanguageCode): LocalizedProject {
+export function localizeProject(
+  project: Project,
+  language: LanguageCode,
+  taxonomy: Taxonomy,
+): LocalizedProject {
   const translation =
     project.translations[language] ?? project.translations[DEFAULT_LANGUAGE_CODE];
 
   return {
     id: project.id,
     title: translation.title,
-    category: translation.category,
-    description: translation.description,
-    technologies: project.technologies,
+    shortDescription: translation.shortDescription,
+    longDescription: translation.longDescription,
+    categories: localizeCategories(project.categoryIds, taxonomy, language),
+    technologies: localizeTechnologies(project.technologyIds, taxonomy, language),
     imageUrl: project.imageUrl,
     featured: project.featured,
+    private: project.private,
     year: project.year,
     repositoryUrl: project.repositoryUrl,
     demoUrl: project.demoUrl,
@@ -22,6 +29,7 @@ export function localizeProject(project: Project, language: LanguageCode): Local
 export function localizeProjects(
   projects: readonly Project[],
   language: LanguageCode,
+  taxonomy: Taxonomy,
 ): readonly LocalizedProject[] {
-  return projects.map((project) => localizeProject(project, language));
+  return projects.map((project) => localizeProject(project, language, taxonomy));
 }

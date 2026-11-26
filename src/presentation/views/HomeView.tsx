@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigation, useProjectModal, useProjects, useSettings } from '../../application/state';
+import { CategoryBadge } from '../components/common/CategoryBadge';
+import { PrivateBadge } from '../components/common/PrivateBadge';
 import { TechnologyTag } from '../components/common/TechnologyTag';
 import { DynamicBackdrop } from '../components/dashboard/DynamicBackdrop';
 
@@ -16,15 +17,15 @@ import { QuickAccessRow } from '../components/dashboard/QuickAccessRow';
 export function HomeView() {
   const { t } = useTranslation();
   const { navigateTo } = useNavigation();
-  const { projects } = useProjects();
+  const { carouselProjects } = useProjects();
   const { settings, setActiveProject } = useSettings();
   const { selectedProjectId, openProject } = useProjectModal();
 
   const activeIndex = Math.max(
     0,
-    projects.findIndex((project) => project.id === settings.activeProjectId),
+    carouselProjects.findIndex((project) => project.id === settings.activeProjectId),
   );
-  const activeProject = projects[activeIndex] ?? null;
+  const activeProject = carouselProjects[activeIndex] ?? null;
 
   useEffect(() => {
     if (activeProject && activeProject.id !== settings.activeProjectId) {
@@ -34,32 +35,34 @@ export function HomeView() {
 
   const selectProject = useCallback(
     (index: number) => {
-      if (projects.length === 0) {
+      if (carouselProjects.length === 0) {
         return;
       }
 
-      const project = projects[(index + projects.length) % projects.length];
+      const project =
+        carouselProjects[(index + carouselProjects.length) % carouselProjects.length];
 
       if (project) {
         setActiveProject(project.id);
       }
     },
-    [projects, setActiveProject],
+    [carouselProjects, setActiveProject],
   );
 
   const openProjectAtIndex = useCallback(
     (index: number) => {
-      if (projects.length === 0) {
+      if (carouselProjects.length === 0) {
         return;
       }
 
-      const project = projects[(index + projects.length) % projects.length];
+      const project =
+        carouselProjects[(index + carouselProjects.length) % carouselProjects.length];
 
       if (project) {
         openProject(project.id);
       }
     },
-    [openProject, projects],
+    [carouselProjects, openProject],
   );
 
   useEffect(() => {
@@ -120,26 +123,28 @@ export function HomeView() {
                 transition={{ duration: 0.22, ease: 'easeOut' }}
                 className="glass-panel max-w-[560px] rounded-[22px] px-6 py-5"
               >
-                <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[0.75rem] font-bold tracking-[0.9px] text-accent uppercase">
-                  <Sparkles size={14} aria-hidden="true" />
-                  <span>{activeProject.category}</span>
+                <div className="mb-2.5 flex flex-wrap gap-1.5">
+                  {activeProject.categories.map((category) => (
+                    <CategoryBadge key={category.id} category={category} />
+                  ))}
+                  {activeProject.private ? <PrivateBadge compact /> : null}
                 </div>
                 <h1 className="text-2xl leading-tight font-extrabold sm:text-3xl">
                   {activeProject.title}
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                  {activeProject.description}
+                  {activeProject.shortDescription}
                 </p>
                 <div className="mt-3.5 flex flex-wrap gap-2">
                   {activeProject.technologies.map((technology) => (
-                    <TechnologyTag key={technology} label={technology} />
+                    <TechnologyTag key={technology.id} technology={technology} />
                   ))}
                 </div>
               </motion.section>
             </AnimatePresence>
 
               <ProjectCarousel
-                projects={projects}
+                projects={carouselProjects}
                 activeIndex={activeIndex}
                 onSelect={selectProject}
                 onOpen={openProjectAtIndex}

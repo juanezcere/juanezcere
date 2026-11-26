@@ -1,13 +1,24 @@
-import { LANGUAGES } from '../../domain/constants';
+import { LANGUAGES, TAXONOMY_ICON_NAMES } from '../../domain/constants';
 import type {
   LanguageCode,
+  LocalizedText,
   Project,
   ProjectTranslation,
   SocialLink,
+  Taxonomy,
   UserProfile,
   UserProfileTranslation,
 } from '../../domain/entities';
 import { DataLoadError } from '../../errors/data_load_error';
+
+const HEX_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
+
+interface TaxonomyEntry {
+  readonly id: string;
+  readonly icon: string;
+  readonly color: string;
+  readonly translations: LocalizedText;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -75,6 +86,24 @@ function readBoolean(record: Record<string, unknown>, key: string, path: string)
   return value;
 }
 
+function readOptionalBoolean(
+  record: Record<string, unknown>,
+  key: string,
+  path: string,
+): boolean | undefined {
+  const value = record[key];
+
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (typeof value !== 'boolean') {
+    throw new DataLoadError(`Expected a boolean at ${path}.${key}.`);
+  }
+
+  return value;
+}
+
 function readOptionalNumber(
   record: Record<string, unknown>,
   key: string,
@@ -93,12 +122,86 @@ function readOptionalNumber(
   return value;
 }
 
-function readStringArray(value: unknown, path: string): readonly string[] {
+function readIdArray(
+  value: unknown,
+  path: string,
+  allowedIds: ReadonlySet<string>,
+): readonly string[] {
   if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
-    throw new DataLoadError(`Expected an array of strings at ${path}.`);
+    throw new DataLoadError(`Expected an array of ids at ${path}.`);
+  }
+
+  const unknownId = value.find((item: string) => !allowedIds.has(item));
+
+  if (unknownId) {
+    throw new DataLoadError(`Unknown id "${unknownId}" at ${path}.`);
+  }
+
+  if (new Set(value).size !== value.length) {
+    throw new DataLoadError(`Duplicate ids at ${path}.`);
   }
 
   return value;
+}
+
+function readColor(record: Record<string, unknown>, key: string, path: string): string {
+  const value = readString(record, key, path);
+
+  if (!HEX_COLOR_PATTERN.test(value)) {
+    throw new DataLoadError(`Expected a six-digit hex color at ${path}.${key}.`);
+  }
+
+  return value;
+}
+
+function readIcon(record: Record<string, unknown>, path: string): string {
+  const value = readString(record, 'icon', path);
+
+  if (!(TAXONOMY_ICON_NAMES as readonly string[]).includes(value)) {
+    throw new DataLoadError(`Unknown icon "${value}" at ${path}.icon.`);
+  }
+
+  return value;
+}
+
+function readLocalizedText(value: unknown, path: string): LocalizedText {
+  if (!isRecord(value)) {
+    throw new DataLoadError(`Expected an object at ${path}.`);
+  }
+
+  const entries = LANGUAGES.map(
+    ({ code }) => [code, readString(value, code, path)] as const,
+  );
+
+  return Object.fromEntries(entries) as LocalizedText;
+}
+
+function readTaxonomyEntry(value: unknown, path: string): TaxonomyEntry {
+  if (!isRecord(value)) {
+    throw new DataLoadError(`Expected an object at ${path}.`);
+  }
+
+  return {
+    id: readString(value, 'id', path),
+    icon: readIcon(value, path),
+    color: readColor(value, 'color', path),
+    translations: readLocalizedText(value.translations, `${path}.translations`),
+  };
+}
+
+function readTaxonomyEntries(value: unknown, label: string): readonly TaxonomyEntry[] {
+  if (!Array.isArray(value)) {
+    throw new DataLoadError(`${label} payload must be a JSON array.`);
+  }
+
+  const entries = value.map((item, index) => readTaxonomyEntry(item, `${label}[${index}]`));
+  const uniqueIds = new Set(entries.map((entry) => entry.id));
+
+  if (uniqueIds.size !== entries.length) {
+    throw new DataLoadError(`Duplicate ids in ${label}.`);
+  }
+
+  return entries;
 }
 
 function readTranslation(value: unknown, path: string): ProjectTranslation {
@@ -108,8 +211,8 @@ function readTranslation(value: unknown, path: string): ProjectTranslation {
 
   return {
     title: readString(value, 'title', path),
-    category: readString(value, 'category', path),
-    description: readString(value, 'description', path),
+    shortDescription: readString(value, 'shortDescription', path),
+    longDescription: readString(value, 'longDescription', path),
   };
 }
 
@@ -133,6 +236,7 @@ function readProfileTranslation(value: unknown, path: string): UserProfileTransl
   return {
     title: readString(value, 'title', path),
     bio: readString(value, 'bio', path),
+    description: readOptionalString(value, 'description', path),
   };
 }
 
@@ -151,7 +255,12 @@ function readProfileTranslations(
   return Object.fromEntries(entries) as Record<LanguageCode, UserProfileTranslation>;
 }
 
-function readProject(value: unknown, path: string): Project {
+function readProject(
+  value: unknown,
+  path: string,
+  categoryIds: ReadonlySet<string>,
+  technologyIds: ReadonlySet<string>,
+): Project {
   if (!isRecord(value)) {
     throw new DataLoadError(`Expected an object at ${path}.`);
   }
@@ -159,9 +268,11 @@ function readProject(value: unknown, path: string): Project {
   return {
     id: readString(value, 'id', path),
     translations: readTranslations(value.translations, `${path}.translations`),
-    technologies: readStringArray(value.technologies, `${path}.technologies`),
+    categoryIds: readIdArray(value.categoryIds, `${path}.categoryIds`, categoryIds),
+    technologyIds: readIdArray(value.technologyIds, `${path}.technologyIds`, technologyIds),
     imageUrl: readString(value, 'imageUrl', path),
     featured: readBoolean(value, 'featured', path),
+    private: readOptionalBoolean(value, 'private', path),
     year: readOptionalNumber(value, 'year', path),
     repositoryUrl: readOptionalUrl(value, 'repositoryUrl', path),
     demoUrl: readOptionalUrl(value, 'demoUrl', path),
@@ -192,15 +303,31 @@ function readOptionalSocialLinks(value: unknown, path: string): readonly SocialL
   return value.map((item, index) => readSocialLink(item, `${path}[${index}]`));
 }
 
-export function parseProjects(payload: unknown): readonly Project[] {
+export function parseTaxonomy(payload: unknown): Taxonomy {
+  if (!isRecord(payload)) {
+    throw new DataLoadError('Taxonomy payload must be a JSON object.');
+  }
+
+  return {
+    categories: readTaxonomyEntries(payload.categories, 'taxonomy.categories'),
+    technologies: readTaxonomyEntries(payload.technologies, 'taxonomy.technologies'),
+  };
+}
+
+export function parseProjects(payload: unknown, taxonomy: Taxonomy): readonly Project[] {
   if (!Array.isArray(payload)) {
     throw new DataLoadError('Projects payload must be a JSON array.');
   }
 
-  return payload.map((item, index) => readProject(item, `projects[${index}]`));
+  const categoryIds = new Set(taxonomy.categories.map((category) => category.id));
+  const technologyIds = new Set(taxonomy.technologies.map((technology) => technology.id));
+
+  return payload.map((item, index) =>
+    readProject(item, `projects[${index}]`, categoryIds, technologyIds),
+  );
 }
 
-export function parseUserProfile(payload: unknown): UserProfile {
+export function parseUserProfile(payload: unknown, taxonomy: Taxonomy): UserProfile {
   if (!isRecord(payload)) {
     throw new DataLoadError('Profile payload must be a JSON object.');
   }
@@ -211,6 +338,8 @@ export function parseUserProfile(payload: unknown): UserProfile {
     throw new DataLoadError('Expected an object at profile.avatarUrls.');
   }
 
+  const technologyIds = new Set(taxonomy.technologies.map((technology) => technology.id));
+
   return {
     name: readString(payload, 'name', 'profile'),
     badge: readOptionalString(payload, 'badge', 'profile'),
@@ -218,7 +347,7 @@ export function parseUserProfile(payload: unknown): UserProfile {
       light: readString(avatarUrls, 'light', 'profile.avatarUrls'),
       dark: readString(avatarUrls, 'dark', 'profile.avatarUrls'),
     },
-    stack: readStringArray(payload.stack, 'profile.stack'),
+    technologyIds: readIdArray(payload.technologyIds, 'profile.technologyIds', technologyIds),
     translations: readProfileTranslations(payload.translations, 'profile.translations'),
     email: readOptionalString(payload, 'email', 'profile'),
     socialLinks: readOptionalSocialLinks(payload.socialLinks, 'profile.socialLinks'),

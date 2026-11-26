@@ -52,6 +52,11 @@ export function AboutView() {
         <p className="max-w-[720px] text-sm leading-relaxed text-text-secondary sm:text-base">
           {profile.bio}
         </p>
+        {profile.description ? (
+          <p className="max-w-[720px] text-sm leading-relaxed text-text-secondary sm:text-base">
+            {profile.description}
+          </p>
+        ) : null}
 
         <div className="flex flex-col gap-2.5">
           <h2 className="text-xs font-bold tracking-[0.8px] text-text-secondary uppercase">
@@ -59,7 +64,7 @@ export function AboutView() {
           </h2>
           <div className="flex flex-wrap gap-2">
             {profile.stack.map((technology) => (
-              <TechnologyTag key={technology} label={technology} />
+              <TechnologyTag key={technology.id} technology={technology} />
             ))}
           </div>
         </div>

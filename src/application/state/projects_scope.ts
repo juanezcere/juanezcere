@@ -3,6 +3,7 @@ import type { LocalizedProject } from '../../domain/entities';
 
 export interface ProjectsContextValue {
   readonly projects: readonly LocalizedProject[];
+  readonly carouselProjects: readonly LocalizedProject[];
 }
 
 export const ProjectsContext = createContext<ProjectsContextValue | null>(null);
