@@ -1,7 +1,7 @@
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 
 type AvatarSceneCallbacks = {
   onProgress?: (percent: number) => void;
@@ -46,7 +46,11 @@ export class AvatarScene {
   private busy = false;
   private disposed = false;
 
-  constructor(container: HTMLElement, modelUrl: string, callbacks: AvatarSceneCallbacks = {}) {
+  constructor(
+    container: HTMLElement,
+    modelUrl: string,
+    callbacks: AvatarSceneCallbacks = {},
+  ) {
     this.container = container;
     this.callbacks = callbacks;
 
@@ -55,8 +59,8 @@ export class AvatarScene {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.renderer.domElement.className = 'block h-full w-full touch-none';
-    this.renderer.domElement.setAttribute('aria-hidden', 'true');
+    this.renderer.domElement.className = "block h-full w-full touch-none";
+    this.renderer.domElement.setAttribute("aria-hidden", "true");
     this.container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
@@ -84,8 +88,8 @@ export class AvatarScene {
 
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.container);
-    this.container.addEventListener('dblclick', this.handleDoubleClick);
-    this.container.addEventListener('pointerenter', this.handlePointerEnter);
+    this.container.addEventListener("dblclick", this.handleDoubleClick);
+    this.container.addEventListener("pointerenter", this.handlePointerEnter);
 
     this.resize();
     this.animate();
@@ -101,19 +105,19 @@ export class AvatarScene {
     cancelAnimationFrame(this.frameId);
     window.clearTimeout(this.timerId);
     this.resizeObserver.disconnect();
-    this.container.removeEventListener('dblclick', this.handleDoubleClick);
-    this.container.removeEventListener('pointerenter', this.handlePointerEnter);
+    this.container.removeEventListener("dblclick", this.handleDoubleClick);
+    this.container.removeEventListener("pointerenter", this.handlePointerEnter);
     this.controls.dispose();
     this.disposeTree(this.scene);
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
 
-  private load(modelUrl: string): void {
+  private load(model_url: string): void {
     const loader = new GLTFLoader();
 
     loader.load(
-      modelUrl,
+      model_url,
       (gltf) => {
         if (this.disposed) {
           this.disposeTree(gltf.scene);
@@ -123,12 +127,18 @@ export class AvatarScene {
         this.setupAvatar(gltf);
         this.callbacks.onReady?.();
       },
-      (event) => {
-        if (this.disposed || event.total <= 0) {
+      (event: ProgressEvent<EventTarget>) => {
+        if (this.disposed || !event.lengthComputable || event.total <= 0) {
           return;
         }
 
-        this.callbacks.onProgress?.(Math.round((event.loaded / event.total) * 100));
+        const raw_ratio: number = event.loaded / event.total;
+        const clamped_progress: number = Math.min(
+          100,
+          Math.max(0, Math.round(raw_ratio * 100)),
+        );
+
+        this.callbacks.onProgress?.(clamped_progress);
       },
       (error: unknown) => {
         if (!this.disposed) {
@@ -139,12 +149,18 @@ export class AvatarScene {
   }
 
   private setupAvatar(gltf: GLTF): void {
-    const idleClip = THREE.AnimationClip.findByName(gltf.animations, 'Idle');
-    const wavingClip = THREE.AnimationClip.findByName(gltf.animations, 'Waving');
-    const stumbleClip = THREE.AnimationClip.findByName(gltf.animations, 'Stumble');
+    const idleClip = THREE.AnimationClip.findByName(gltf.animations, "Idle");
+    const wavingClip = THREE.AnimationClip.findByName(
+      gltf.animations,
+      "Waving",
+    );
+    const stumbleClip = THREE.AnimationClip.findByName(
+      gltf.animations,
+      "Stumble",
+    );
 
     if (!idleClip || !wavingClip || !stumbleClip) {
-      this.callbacks.onError?.(new Error('Avatar animations are missing'));
+      this.callbacks.onError?.(new Error("Avatar animations are missing"));
       return;
     }
 
@@ -230,13 +246,20 @@ export class AvatarScene {
     stumbleAction.reset();
     stumbleAction.play();
     idleAction.crossFadeTo(stumbleAction, CROSS_FADE_DURATION, false);
-    this.timerId = window.setTimeout(() => this.returnToIdle(), this.stumbleDuration * 1000);
+    this.timerId = window.setTimeout(
+      () => this.returnToIdle(),
+      this.stumbleDuration * 1000,
+    );
   };
 
   private readonly handlePointerEnter = (): void => {
     const now = Date.now();
 
-    if (!this.avatar || this.busy || now - this.lastWaveAt < ANIMATION_COOLDOWN_MS) {
+    if (
+      !this.avatar ||
+      this.busy ||
+      now - this.lastWaveAt < ANIMATION_COOLDOWN_MS
+    ) {
       return;
     }
 
@@ -253,7 +276,10 @@ export class AvatarScene {
     wavingAction.reset();
     wavingAction.play();
     idleAction.crossFadeTo(wavingAction, CROSS_FADE_DURATION, false);
-    this.timerId = window.setTimeout(() => this.returnToIdle(), this.wavingDuration * 1000);
+    this.timerId = window.setTimeout(
+      () => this.returnToIdle(),
+      this.wavingDuration * 1000,
+    );
   };
 
   private returnToIdle(): void {
@@ -278,7 +304,10 @@ export class AvatarScene {
   }
 
   private getAspect(): number {
-    return Math.max(this.container.clientWidth, 1) / Math.max(this.container.clientHeight, 1);
+    return (
+      Math.max(this.container.clientWidth, 1) /
+      Math.max(this.container.clientHeight, 1)
+    );
   }
 
   private resize(): void {
@@ -311,7 +340,9 @@ export class AvatarScene {
       }
 
       child.geometry.dispose();
-      const materials = Array.isArray(child.material) ? child.material : [child.material];
+      const materials = Array.isArray(child.material)
+        ? child.material
+        : [child.material];
       for (const material of materials) {
         material.dispose();
       }
