@@ -131,6 +131,30 @@
         "fr": "IVR",
         "de": "IVR"
       }
+    },
+    {
+      "id": "cloud",
+      "icon": "Cloud",
+      "color": "#0EA5E9",
+      "translations": {
+        "es": "Cloud",
+        "en": "Cloud",
+        "pt": "Cloud",
+        "fr": "Cloud",
+        "de": "Cloud"
+      }
+    },
+    {
+      "id": "automation",
+      "icon": "Bot",
+      "color": "#10B981",
+      "translations": {
+        "es": "Automatización",
+        "en": "Automation",
+        "pt": "Automação",
+        "fr": "Automatisation",
+        "de": "Automatisierung"
+      }
     }
   ],
   "technologies": [
@@ -516,6 +540,30 @@
         "pt": "MariaDB",
         "fr": "MariaDB",
         "de": "MariaDB"
+      }
+    },
+    {
+      "id": "fastapi",
+      "icon": "Zap",
+      "color": "#009688",
+      "translations": {
+        "es": "FastAPI",
+        "en": "FastAPI",
+        "pt": "FastAPI",
+        "fr": "FastAPI",
+        "de": "FastAPI"
+      }
+    },
+    {
+      "id": "asterisk",
+      "icon": "Radio",
+      "color": "#F97316",
+      "translations": {
+        "es": "Asterisk",
+        "en": "Asterisk",
+        "pt": "Asterisk",
+        "fr": "Asterisk",
+        "de": "Asterisk"
       }
     }
   ]
