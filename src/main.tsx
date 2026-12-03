@@ -91,7 +91,7 @@ void bootstrap(rootElement).catch((error: unknown) => {
     <main className="grid min-h-screen place-items-center p-6">
       <div className="glass-panel max-w-md rounded-3xl p-8 text-center">
         <p className="text-xs font-semibold tracking-[0.8px] text-accent uppercase">
-          X-Folio Series X
+          Juanez | Portfolio
         </p>
         <h1 className="mt-2 text-xl font-extrabold">No se pudo iniciar la aplicación</h1>
         <p className="mt-3 text-sm text-text-secondary">{detail}</p>

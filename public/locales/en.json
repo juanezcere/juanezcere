@@ -1,8 +1,6 @@
 {
   "app": {
-    "name": "X-Folio Series X",
-    "phaseTitle": "Phase 5: views and final polish",
-    "phaseDescription": "Detail, filterable catalog, advanced settings, and accessibility.",
+    "name": "Juanez | Portfolio",
     "loadError": "The application data could not be loaded."
   },
   "nav": {
@@ -32,7 +30,7 @@
     "avatarError": "Could not load the 3D avatar"
   },
   "about": {
-    "heading": "About me — architecture & design",
+    "heading": "About me",
     "email": "Email",
     "resume": "Download CV",
     "stack": "Stack",

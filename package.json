@@ -1,7 +1,7 @@
 {
   "name": "juanezcere",
   "version": "1.0.0",
-  "description": "Portfolio personal inspirado en la UI de inicio de Xbox Series X.",
+  "description": "Portfolio personal de proyectos",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
