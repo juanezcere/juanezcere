@@ -1,6 +1,9 @@
 ## Hola 👋
 
-# Soy Juan Esteban García Cardona.
+# Juan Esteban García Cardona
+
+### Especialista en Ingeniería de Software & Ingeniero Electrónico
+
 <div align="center">
 
 <img src="https://github.com/juanezcere/juanezcere.github.io/blob/main/images/profile/light.jpg?raw=true#gh-light-mode-only" alt="Foto del desarrollador con fondo oscuro" width="200">
@@ -14,6 +17,8 @@
 Además, poseo una sólida experiencia en el desarrollo frontend, utilizando HTML, CSS y JavaScript, y trabajando con frameworks como Vue.js y React.
 
 💻 Mi pasión por la programación se refleja en mi capacidad para desarrollar soluciones integrales de software, incluyendo pequeños videojuegos, y mi habilidad para trabajar con tecnologías web, como API REST y SOAP. Apasionado por la innovación y la investigación, lo que me permite mantenerme actualizado en las últimas tendencias tecnológicas. Mi capacidad de aprendizaje y trabajo en equipo me permiten adaptarme fácilmente a nuevos entornos y colaborar eficientemente en proyectos complejos.
+
+📄 Visita mi [portafolio](https://juanezcere.github.io/) para conocer mejor mis proyectos.
 
 🌱 Actualmente estoy trabajando con [PiMedica S.A.](https://pimedica.com/).
 
